@@ -3,6 +3,18 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan penomoran semantik (MAJOR.MINOR.PATCH).
 Catatan versi 1.0.0 sampai 1.2.0 disusun ulang dari riwayat pengembangan; tanggal rilis tidak tercatat.
 
+## [1.3.1] - 2026-12-24
+
+### Diubah
+- **Hero kini perempuan berpedang**: rambut sepinggang yang bergoyang mengikuti gerak (dengan poni, jepit pita, dan helai samping), gaun merah dengan korset biru dan sabuk emas, serta wajah dengan bulu mata dan pipi merona.
+- Pedang digambar utuh (bilah dengan alur, pelindung emas, gagang, dan ujung gagang) dan dipegang di tangan, bukan lagi balok di tengah badan.
+- Serangan hero berupa **tebasan**: pedang mengayun bergantian kiri-kanan, gelombang tebasan berbentuk sabit melesat ke monster dan memercikkan percikan di titik kena.
+- **Hentakan** kini berupa putaran pedang dua kali dengan tiga busur putih yang melebar, selain cincin kuning yang sudah ada.
+
+### Pengujian
+- 441 tes lulus (grup baru 20): tebasan dan putaran, pergantian sisi ayunan, simpanan lama tanpa kolom ayunan, serta kanvas ketat yang hanya mengizinkan API 2D yang sah, menolak argumen NaN/tak hingga, dan memeriksa save/restore seimbang di 11 keadaan hero x 5 waktu, 5 tahap animasi efek, dan 600 frame permainan.
+- Dijalankan juga di Chromium headless sungguhan (bukan HP): tanpa galat konsol, 24 detik bermain di x3 dengan semua 7 menara, median 16,7 ms per frame di komputer.
+
 ## [1.3.0] - 2026-12-24
 
 ### Ditambahkan
