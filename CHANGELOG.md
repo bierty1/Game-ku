@@ -3,6 +3,59 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan penomoran semantik (MAJOR.MINOR.PATCH).
 Catatan versi 1.0.0 sampai 1.2.0 disusun ulang dari riwayat pengembangan; tanggal rilis tidak tercatat.
 
+## [1.8.0] - 2026-12-24
+
+### Diubah
+- **Peta pixel art**: rumput berpetak piksel dengan beberapa nuansa hijau, jalur tanah berpinggir cokelat dengan kerikil, serta hiasan acak (rumpun, bunga, batu, jamur). Papan penunjuk MASUK (bendera hijau) dan BASIS (bendera merah) di ujung jalur. Peta digambar sekali ke kanvas latar, jadi tidak menambah beban per frame.
+- **Animasi langkah monster**: slime memipih dan memanjang bergantian, sedangkan goblin, serigala, orc, dan Ogre mengangkat kaki kiri dan kanan bergantian. Langkah mengikuti jarak tempuh (monster cepat melangkah lebih sering), dan sprite dibalik saat berjalan ke kiri.
+
+## [1.7.0] - 2026-12-24
+
+### Ditambahkan
+- **Menara baru: Senapan Kurcaci** (140 emas, jarak 105, damage 11, jeda 0,3 detik, menembus 35% armor). Berdiri berdampingan dengan **Panah Beruntun** (menara lama "Senapan Mesin"), sehingga kini ada 8 menara.
+
+### Diubah
+- **Semua menara bertema fantasi dan bergaya pixel art**: Busur Pemburu, Katapel Batu, Panah Beruntun (balista berpeluru rentetan), Senapan Kurcaci, Penembak Musket (laras panjang), Bombard Kurcaci, Menara Naga (kepala naga), dan Menara Petir (menara sihir dengan kristal berdenyut).
+- Penembak di tiap menara berputar mengikuti sasaran. Kurcaci berjenggot jingga, pemanah berkerudung.
+- Angka kekuatan menara lama tidak berubah (hanya nama dan tampilan), jadi keseimbangan sama seperti sebelumnya.
+- Garis tembakan tebal kini khusus Musket; rentetan Kurcaci memakai garis tipis.
+- Deskripsi menara memakai kata "musuh" (bukan "batu").
+
+## [1.6.0] - 2026-12-24
+
+### Diubah
+- **Semua monster kini bergaya pixel art**: slime (tiga ukuran, makin besar makin berpiksel banyak), goblin bertelinga lancip dengan pentungan, manusia serigala bertaring (berubah merah saat mengamuk di bawah 50% HP), orc berhelm dengan taring, dan Ogre bos bertanduk dengan gada berduri.
+- Bayangan di bawah kaki dan bilah HP menyesuaikan tinggi sprite; label BOS memakai huruf monospasi.
+- Ukuran tabrak, kecepatan, HP, dan semua aturan permainan tidak diubah.
+
+## [1.5.1] - 2026-12-24
+
+### Diubah
+- **Kapak Barbarian digambar ulang** agar tidak terlihat seperti palu: kapak bermata dua dengan bilah melengkung bertepi terang, kerah logam di gagang, dan mata tombak kecil di ujung.
+
+## [1.5.0] - 2026-12-24
+
+### Ditambahkan
+- **Hero ke-2: Barbarian** (pilihan, bawaan mati). Tombol "Hero ke-2 Barbarian" di bawah pengaturan Suara/Efek/Kesulitan, hanya bisa diubah sebelum membangun, dan pilihannya tersimpan.
+- Barbarian laki-laki bertubuh besar dan berotot (sprite piksel 16x20, sekitar 18% lebih tinggi dari hero pertama sesuai tinggi 2 m), berambut pendek, bersenjata kapak besar.
+- **Serangan area**: setiap ayunan melukai semua monster dalam radius 40 px dari target (damage 24, jeda 1 detik, menembus 30% armor).
+- **Skill Putaran Kapak**: berputar 0,7 detik dan melukai semua monster dalam radius 74 px dua kali (masing-masing 60% dari 75 damage), jeda 11 detik. Dipakai otomatis saat 3 monster atau lebih berada dalam jangkauan putar.
+- Barbarian bergerak sendiri ke titik jalur yang ramai, naik level (maksimum 5) dari XP yang sama dengan hero pertama, dan ikut tersimpan di simpanan permainan.
+
+### Tidak berubah
+- Dengan tombol mati, permainan identik dengan 1.4.0. Otak Saraf, rekaman, dan penilaian hanya mengatur hero pertama; pembunuhan oleh Barbarian tidak dihitung sebagai milik hero.
+
+## [1.4.0] - 2026-12-24
+
+### Diubah
+- **Hero bergaya pixel art**: sprite 12x16 piksel dengan rambut panjang yang bergoyang per piksel, gaun merah, korset biru, pita merah muda, dan langkah kaki bergantian saat bergerak. Bayangan di bawah kaki ditambahkan.
+- Pedang digambar dari blok piksel (bilah, pelindung emas, gagang) dan tetap berputar saat menebas.
+- **Tampilan menu dan tombol bergaya RPG piksel**: panel kayu cokelat tua dengan bingkai emas, tombol bertepi tebal yang tenggelam saat ditekan, huruf monospasi, dan angka HUD berwarna emas.
+- Warna tema aplikasi disesuaikan (cokelat tua).
+
+### Tidak berubah
+- Aturan permainan, keseimbangan, simpanan, dan Otak Saraf tidak diubah.
+
 ## [1.3.1] - 2026-12-24
 
 ### Diubah

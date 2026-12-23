@@ -1,5 +1,5 @@
-/* Service worker Penjaga Gerbang v1.3.1 */
-const CACHE = "penjaga-gerbang-v1.3.1";
+/* Service worker Penjaga Gerbang v1.8.0 */
+const CACHE = "penjaga-gerbang-v1.8.0";
 const SHELL = ["./", "index.html", "penjaga-gerbang.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
