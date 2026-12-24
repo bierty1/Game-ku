@@ -1,11 +1,11 @@
-/* Service worker Penjaga Gerbang v1.8.0 */
-const CACHE = "penjaga-gerbang-v1.8.0";
-const SHELL = ["./", "index.html", "penjaga-gerbang.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+/* Service worker Kota Pemburu v0.2.0 */
+const CACHE = "kota-pemburu-v0.2.0";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k.indexOf("penjaga-gerbang-") === 0).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k.indexOf("kota-pemburu-") === 0).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const r = e.request;

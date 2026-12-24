@@ -1,7 +1,7 @@
 {
-  "name": "Penjaga Gerbang",
-  "short_name": "Gerbang",
-  "description": "Game tower defense dengan hero dan Otak Saraf.",
+  "name": "Kota Pemburu",
+  "short_name": "Pemburu",
+  "description": "Game manajemen kota pemburu monster: offline, tanpa iklan, ringan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
