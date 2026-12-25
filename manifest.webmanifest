@@ -1,26 +1,16 @@
 {
-  "name": "Kota Pemburu",
-  "short_name": "Pemburu",
-  "description": "Game manajemen kota pemburu monster: offline, tanpa iklan, ringan.",
-  "start_url": "./",
+  "name": "Penjaga Gerbang",
+  "short_name": "Penjaga Gerbang",
+  "description": "Tower defense pixel art: jaga basis dari 25 gelombang monster.",
+  "lang": "id",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1a120d",
   "theme_color": "#1a120d",
-  "lang": "id",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
