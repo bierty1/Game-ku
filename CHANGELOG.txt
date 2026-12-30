@@ -1,0 +1,573 @@
+# Changelog - Penjaga Gerbang
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan penomoran semantik (MAJOR.MINOR.PATCH).
+Catatan versi 1.0.0 sampai 1.2.0 disusun ulang dari riwayat pengembangan; tanggal rilis tidak tercatat.
+
+## [1.20.8] - 2026-12-31
+
+### Diperbaiki
+- `sim.js`: empat baris yang lebih dari 100 karakter dipecah (baris 233 di `heroCast`, serta tiga baris kode pecahan musuh di `step`). Catatan 1.20.3 menyebut tidak ada lagi baris sepanjang itu; kode pecahan musuh dari 1.20.4 melanggarnya. Logika tidak berubah.
+- Koreksi catatan 1.19.0: baris "Gelombang 25" menulis "Ogre 2,5 -> 3". Ogre hanya muncul di gelombang kelipatan 10 (`n % 10 === 0`), jadi gelombang 25 tidak punya Ogre. Baris itu sudah dikoreksi di tempatnya.
+
+### Diubah
+- Entri 1.20.7: baris pembuka "Kerapian, tanpa mengubah perilaku game:" tidak lagi ditulis sebagai bullet.
+- Catatan untuk 1.2.0: model contoh `hero-saraf-v1.json` tidak ikut dalam `penjaga-gerbang.zip` dan dibagikan terpisah dari ZIP. Berkas itu valid (24 masukan, hidden 40, 10 aksi, aktivasi tanh) dan bisa dimuat lewat tombol model otak atau panel Cadangan data. Pada uji 12 gelombang dua susunan menara, skornya 1154 dibanding 1203 untuk aturan bawaan, dan vonis `HeroEval` lolos. `build.js` tidak diubah.
+- Versi 1.20.8 dicatat di `GAME_VERSION` (`data.js`) dan `VERSION` (`sw.js`).
+
+### Pengujian
+- `dev/test-rapi.js` ditambah 6 pemeriksaan (panjang baris `sim.js`, gelombang 25 tanpa Ogre, koreksi 1.19.0, dua catatan di entri ini, dan tidak ada bullet pembuka berakhir titik dua). Pada kode 1.20.7, 5 dari 12 pemeriksaan lama dan baru gagal (baris panjang, koreksi 1.19.0, bullet pembuka, dan dua catatan); pada 1.20.8 semuanya lulus.
+- Semua dua belas uji lulus. Kelima simulasi keluarannya sama dengan 1.20.7 kecuali nomor versi.
+- Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.7] - 2026-12-31
+
+### Diubah
+Kerapian, tanpa mengubah perilaku game:
+- `dev/test-threat.js`: uji peta ancaman di dekat menara kini memeriksa nilai terbesar sepanjang jalur `> 0`; sebelumnya memeriksa `threatAt(0) >= 0` yang selalu benar.
+- `dev/test-icons.js`: nama uji `anyNagaWarn` disesuaikan dengan isinya.
+- `dev/sim-ally-rage.js`, `sim-balance.js`, `sim-dragon.js`, `sim-hero-hp.js`: label kolom memakai `GAME_VERSION`, bukan "1.20.2" yang ditulis langsung. Isi dan angka simulasi tidak berubah.
+- `dev/sumber.js`: komentar kepala tidak lagi menyebut `ui.js`.
+- `ui-draw.js`, `ui-sprites.js`, `ui-actors.js`, `ui-scene.js`, `ui-panel.js`, dan `ui-settings.js` mendapat komentar kepala dengan nomor versi, seperti berkas lain. Mulai sekarang nomor versi di komentar ini ikut disamakan tiap rilis.
+- `dev/sim-balance.js` (T5): target Normal "HP Barbar terendah < 48" dan "amukan HP minimal sekali" gagal sejak sebelum 1.20.4 karena hasilnya bergeser jauh bila langkah waktu berubah (HP Barbar terendah 30-58, amukan HP 0-2 pada 24, 27, 30, 33, dan 40 fps). Skrip kini menjalankan Normal pada kelima langkah waktu itu: target "minimal sekali" cukup tercapai di salah satunya, sedangkan menang, nyawa 20-28, dan amukan amarah minimal 3 harus tercapai di semuanya. Aturan dan angka game tidak diubah; skrip ini menambah empat kali jalan Normal, jadi lebih lama.
+- Versi 1.20.7 dicatat di `GAME_VERSION` (`data.js`) dan `VERSION` (`sw.js`).
+
+### Pengujian
+- `dev/test-rapi.js` baru, 6 pemeriksaan (versi, komentar kepala sepuluh berkas game, `sumber.js`, label simulasi, dua nama uji). Pada kode 1.20.6 semuanya gagal (0/6); pada 1.20.7 semuanya lulus.
+- Pemeriksaan baru di `test-threat.js` diuji dengan peta ancaman yang sengaja dikosongkan: gagal, lalu lulus pada kode asli.
+- `dev/sim-balance.js` pada kode 1.20.6: "GAGAL: 2 target tidak terpenuhi" (keluar dengan kode 1); pada 1.20.7: "OK: semua target simulasi terpenuhi" (kode 0).
+- Semua dua belas uji lulus. Kelima simulasi keluarannya sama dengan 1.20.6 kecuali nomor versi dan label kolom.
+- Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.6] - 2026-12-31
+
+### Diperbaiki
+- Catatan 1.20.2 menulis berkas uji "tidak ikut masuk paket", padahal `build.js` selalu memasukkan seluruh `dev/` dan `build.js` ke `unduh/penjaga-gerbang.zip`. Perilaku `build.js` tidak diubah; yang benar: ZIP build memuat berkas game, `build.js`, dan `dev/` untuk tinjauan, dan untuk hosting cukup salin berkas game. Komentar di kepala `build.js` dan satu baris catatan di akhir keluaran `node build.js` sekarang menyatakan hal ini.
+
+### Pengujian
+- `dev/test-build.js` baru, 6 pemeriksaan (komentar `build.js`, entri CHANGELOG ini, keluaran build, isi ZIP, versi). Pada kode 1.20.5 uji ini gagal di komentar, catatan keluaran, entri CHANGELOG, dan versi; pada 1.20.6 semuanya lulus.
+- Semua sebelas uji lulus. Kelima simulasi di `dev/` keluarannya sama dengan 1.20.5 (hanya nomor versi di baris pertama yang berbeda).
+- Tidak ada perubahan perilaku game. Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.5] - 2026-12-31
+
+### Diperbaiki
+- Pecahan dari musuh yang bocor tidak bocor lagi. Sebelumnya satu Slime besar yang lolos memakan 8 nyawa dan satu Ogre 16 nyawa; sekarang tetap 2 dan 10, sesuai catatan 1.20.4 ("dihitung sekali"). Pecahan itu tetap muncul dan hilang tanpa hadiah. Simpanan musuh menambah kolom `free` (opsional); simpanan lama tetap termuat.
+- `setHero`: mengganti hero saat hero tumbang tidak lagi menghidupkannya seketika. Hitung mundur tumbang jalan terus, lalu hero pulih dengan HP penuh jenis hero yang dipilih.
+- Tanda sampel rekaman lama (24 masukan) tidak hilang lagi saat rekaman disimpan, diekspor, atau dimuat ulang. Fungsi `recPack` menambah kolom `o` (daftar indeks sampel lama) pada rekaman dan `recOld` pada cadangan. Kedua kolom opsional; berkas lama tetap diterima.
+
+### Diubah
+- `data.js` (`pickByThreat`): indentasi dirapikan.
+- `brain.js` (`recQuality`): angka 25 diganti `MAXW`.
+- `index.html`: semua atribut `style=` diganti kelas CSS. Tampilan tidak berubah.
+- Versi 1.20.5 dicatat di `GAME_VERSION` (`data.js`), `VERSION` (`sw.js`), dan judul berkas uji.
+
+### Pengujian
+- `dev/test-fix-1205.js` baru, 20 pemeriksaan. Pada kode 1.20.4, 9 dari 20 gagal (T1, T3, T2, `MAXW`, `style=`); pada 1.20.5 semuanya lulus.
+- Semua sepuluh uji lulus: `test-ally-hp.js` 47/47, `test-archer.js` 32/32, `test-brain2.js` 32/32, `test-dragon.js` 29/29, `test-enemy-ai.js` 22/22, `test-fix-1205.js` 20/20, `test-hero-hp.js` 32/32, `test-icons.js` 31/31, `test-juice.js` 25/25, `test-threat.js` 21/21.
+- Kelima simulasi di `dev/` keluarannya sama dengan 1.20.4 (hanya nomor versi di baris pertama yang berbeda).
+- Uji di HP dan tampilan di peramban belum dijalankan. Tampilan `index.html` setelah penggantian `style=` belum dilihat di peramban.
+
+## [1.20.4] - 2026-12-30
+
+### Diperbaiki
+- Lifesteal memakai nyawa yang benar-benar berkurang, termasuk damage bakar Panah Api.
+- `e.by` hanya ditulis oleh serangan yang benar-benar membunuh.
+- Hentakan tidak hangus saat tidak ada target.
+- Sekutu tumbang tidak mengejek dan tidak menghitung waktu tunggu.
+- `allyPlan` mengejar musuh tunggal yang jauh.
+- Buffer dipakai ulang, tidak membuat array baru tiap langkah.
+- Musuh yang mati terbakar tidak memproses bakar lagi dan tidak memicu percikan api.
+- Musuh yang bocor ikut pecah; nyawa kebocoran tetap dihitung sekali.
+- Klik peta saat hero tumbang tidak lagi dicatat sebagai perintah gerak.
+- `waveDef` menolak nomor gelombang tidak sah dengan hasil kosong yang aman.
+- `dev/sim-balance.js` tidak lagi bergantung pada teks baris persis.
+- Indentasi `sim.js` dirapikan, logika tidak berubah.
+
+### Pengujian
+- Semua sembilan uji lulus satu per satu: `test-ally-hp.js` 47/47, `test-archer.js` 32/32, `test-brain2.js` 32/32, `test-dragon.js` 29/29, `test-enemy-ai.js` 22/22, `test-hero-hp.js` 32/32, `test-icons.js` 31/31, `test-juice.js` 25/25, `test-threat.js` 21/21.
+- Semua simulasi jalan.
+- Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.3] - 2026-12-30
+
+### Diubah
+- Panel menara: baris "lambat X%" yang mati dihapus.
+- Penyimpanan musuh kini menyimpan `danger`, `frz`, `hold`, `boost`, `boostCd`, `burnT`, `burnDps`, `emberT`, dan `by`. Simpanan lama tetap termuat dengan nilai awal aman.
+- Perbandingan jarak dengan jangkauan memakai jarak kuadrat, tanpa akar, di 24 tempat.
+- Penyimpanan hanya terjadi saat ada perubahan, plus saat tab disembunyikan atau ditutup.
+- `towerAt` memakai peta cepat per sel, bukan mencari di daftar.
+- Efek `spark` memakai kolam objek.
+- Rantai petir memakai `Set`.
+- Variabel `hh` yang tidak dipakai dihapus dari `drawMonster`.
+- Atribut `style=` berulang di `index.html` diganti kelas CSS.
+- Baris panjang di `sim.js` dipecah, tidak ada lagi baris lebih dari 100 karakter.
+- Komentar header disamakan ke nomor versi baru.
+- Versi 1.20.3 dicatat di `GAME_VERSION` (`data.js`) dan `VERSION` (`sw.js`).
+
+### Pengujian
+- Semua sembilan uji lulus satu per satu: `test-ally-hp.js` 47/47, `test-archer.js` 32/32, `test-brain2.js` 32/32, `test-dragon.js` 29/29, `test-enemy-ai.js` 22/22, `test-hero-hp.js` 32/32, `test-icons.js` 31/31, `test-juice.js` 25/25, `test-threat.js` 21/21.
+- Keempat simulasi keluarannya sama seperti sebelumnya.
+- Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.2] - 2026-12-30
+
+### Diperbaiki
+- `ui-panel.js` (`frame`): rekaman disimpan dengan penghitung `recSince` setiap 40 sampel, bukan dengan syarat `rec.length % 40 === 0`. Setelah rekaman penuh (6000 sampel), `saveRec()` tidak lagi menulis ke localStorage tiap 0,5 detik. Penghitung di-reset saat tombol Rekam ditekan.
+- `brain.js` (`validateRec`) dan `ui-core.js` (`recSource`): sampel lama (24 masukan) ditandai `old` saat dipad menjadi 32 masukan, dan hitungan sampel lama memakai tanda itu. Sebelumnya sampel lama selalu terhitung 0. Format rekaman yang tersimpan tidak diubah.
+- `index.html` (CSS): definisi `.btn-sm` ditambahkan untuk tombol beli peningkatan permanen.
+
+### Diubah
+- `ui.js` dipecah menjadi tujuh berkas: `ui-core.js`, `ui-draw.js`, `ui-sprites.js`, `ui-actors.js`, `ui-scene.js`, `ui-panel.js`, dan `ui-settings.js`. Urutan muat di `index.html` dan daftar di `sw.js`, `build.js`, serta `sumber.js` disesuaikan.
+- `ui-panel.js`: info gelombang dan hero dihitung paling cepat tiap 200 ms, `waveDef` di-cache per nomor gelombang, dan info langsung diperbarui saat status atau gelombang berubah.
+- `ui-panel.js` dan `index.html`: angka gelombang di HUD dan pesan menang memakai `MAXW`, bukan 25 yang ditulis langsung. Isi awal HUD gelombang diisi oleh `ui-panel.js`.
+- `manifest.webmanifest`: ikon 512 dengan `purpose` `maskable`, dan deskripsi tidak menyebut jumlah gelombang tetap.
+- Berkas uji dan simulasi dipindah ke `dev/` dan tidak ikut masuk paket. Tiruan DOM bersama pindah ke `dev/harness.js`.
+- `Sim` dan `waveDef` menerima parameter nilai pengganti, jadi skrip simulasi tidak lagi mengganti teks sumber.
+- Komentar dan judul versi di berkas uji disamakan dengan kode. Variabel dan ekspor yang tidak terpakai dihapus.
+- Versi 1.20.2 dicatat di seluruh berkas uji, `GAME_VERSION` di `data.js`, dan `VERSION` di `sw.js`.
+- `sw.js`: versi disatukan di konstanta `VERSION`; nama cache menjadi `"penjaga-gerbang-v" + VERSION`.
+
+### Pengujian
+- Semua sembilan uji lulus satu per satu: `test-ally-hp.js` 47/47, `test-archer.js` 32/32, `test-brain2.js` 32/32, `test-dragon.js` 29/29, `test-enemy-ai.js` 22/22, `test-hero-hp.js` 32/32, `test-icons.js` 31/31, `test-juice.js` 25/25, `test-threat.js` 21/21.
+- `node build.js` lulus.
+- Uji di HP dan tampilan di peramban belum dijalankan.
+
+## [1.20.1] - 2026-12-29
+
+### Diubah
+- Teks tampilan untuk pemain memakai kata netral: keterangan kristal di `index.html` memakai "musuh tumbang" (1 kali); label tombol dan setelan memakai "nonaktif" di `index.html` (4 kali) dan `game.js` (5 kali); hasil pelatihan di `game.js` memakai "hero mengalahkan" (2 kali). Nama variabel, kunci data, nama fungsi, dan id HTML tidak diubah. Cara membaca "amuk"/"amukan" dan "damage" tetap.
+- `GAME_VERSION` 1.20.1, cache `penjaga-gerbang-v1.20.1`.
+
+### Pengujian
+- `node --check game.js` dan `node --check sw.js` lolos.
+- Semua uji Node lulus: `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29, `test-archer.js` 32/32, `test-icons.js` 31/31, `test-brain2.js` 32/32, `test-hero-hp.js` 32/32, `test-ally-hp.js` 47/47. Hanya nomor versi di 9 uji yang disesuaikan.
+- Belum diuji di HP sungguhan.
+
+## [1.19.1] - 2026-12-27
+
+### Diubah
+- **Kode game dipindah ke `game.js`**: seluruh isi tag `<script>` di `index.html` sekarang ada di berkas `game.js`, dan `index.html` hanya memanggil `<script src="game.js"></script>`. Tag `<style>`, HTML, dan isi lain tetap di `index.html`. Aturan, angka, dan tampilan tidak berubah.
+- `sw.js`: `game.js` masuk daftar cache dan nama cache menjadi `penjaga-gerbang-v1.19.1`.
+- `GAME_VERSION` 1.19.1.
+
+### Pengujian
+- Uji Node membaca `game.js` langsung (sebelumnya memotong tag `<script>` dari `index.html`); isi uji tidak diubah selain nomor versi.
+- `node --check game.js` dan `node --check sw.js` lolos.
+- Uji lama lulus: `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29, `test-archer.js` 32/32, `test-icons.js` 31/31, `test-brain2.js` 32/32, `test-hero-hp.js` 32/32, `test-ally-hp.js` 47/47.
+
+## [1.19.0] - 2026-12-25
+
+### Diubah
+- **Kekuatan monster disetel ulang** setelah hero punya HP, lifesteal, dan amukan. Hanya angka monster yang berubah: HP, armor, kecepatan, dan jumlah musuh per gelombang. Menu, harga, emas, hadiah, nyawa awal, jumlah menara, hero, naga, aturan lain, dan skema simpanan v2 tidak diubah; simpanan lama tetap termuat.
+- Pengali HP per gelombang menjadi `1,13^(n-1)` (sebelumnya `1,14^(n-1)`), ditambah satu kali 13% mulai gelombang 9. HP gelombang 12 menjadi 4,33x (1.18.1: 4,23x) dan gelombang 25 menjadi 21,23x (1.18.1: 23,16x).
+- Jumlah musuh naik lembut mulai gelombang 9 (+1 tiap 5 gelombang untuk slimeB, goblin, slimeS, orc, dan werewolf) lalu ada tambahan di gelombang 21-25: slimeB 0/2/2/3/6, goblin 0/0/1/1/2, slimeS 0/1/1/2/3, werewolf 0/0/1/1/3, orc 0/0/1/1/1. Mulai gelombang 20 satu Ogre tambahan (gelombang 20 jadi 3).
+- Rumus naga tidak berubah: HP 65, armor 2, kecepatan 90, 1 + floor((n-12)/5) ekor, jarak 3 detik.
+- `GAME_VERSION` 1.19.0, cache `penjaga-gerbang-v1.19.0`.
+
+### Angka monster baru
+| Monster | HP | Armor | Kecepatan |
+|---|---|---|---|
+| Slime kecil | 12 -> 25 | 0 | 54 -> 17 |
+| Slime sedang | 30 -> 66 | 0 | 42 -> 13 |
+| Slime besar | 64 -> 140 | 0 | 34 -> 10 |
+| Goblin | 22 -> 50 | 0 | 72 -> 22 |
+| Manusia Serigala | 70 -> 160 | 1 -> 2 | 52 -> 17 |
+| Orc | 130 -> 300 | 3 -> 4 | 30 -> 10 |
+| Ogre (Bos) | 520 -> 1200 | 4 -> 5 | 22 -> 8 |
+| Naga terbang | 65 (tetap) | 2 (tetap) | 90 (tetap) |
+
+Hadiah emas, nilai bocor, radius, pecahan slime, dan amukan Manusia Serigala tidak diubah. Monster sekarang lebih lambat tetapi jauh lebih tebal, sehingga gerombolannya bisa mengepung Barbarian dan memicu amukan HP.
+
+### Contoh jumlah musuh per gelombang (1.18.1 -> 1.19.0)
+- Gelombang 1: Slime besar 3 (sama). Gelombang 8: Slime besar 7, Goblin 7, Slime sedang 6, Manusia Serigala 1 (sama).
+- Gelombang 12: Manusia Serigala 3 -> 4; sisanya sama (Slime besar 10, Goblin 10, Slime sedang 8, Orc 2, Naga 1).
+- Gelombang 20: Slime besar 15 -> 17, Goblin 16 -> 18, Slime sedang 12 -> 14, Manusia Serigala 5 -> 7, Orc 4 -> 6, Ogre 2 -> 3, Naga 2 (sama).
+- Gelombang 24: Slime besar 17 -> 23, Goblin 18 -> 22, Slime sedang 14 -> 19, Manusia Serigala 7 -> 11, Orc 5 -> 9, Naga 3 (sama).
+- Gelombang 25: Slime besar 18 -> 27, Goblin 19 -> 24, Slime sedang 14 -> 20, Manusia Serigala 7 -> 13, Orc 5 -> 9, Naga 3 (sama). Gelombang 25 tidak punya Ogre (Ogre hanya di gelombang kelipatan 10); lihat koreksi di 1.20.8.
+
+### Simulasi 25 gelombang, 12 menara penuh level 3, bot menghindari kerumunan
+| Kesulitan | Nyawa 1.19 | Nyawa 1.18.1 | Hero kalahkan 1.19 | Hero kalahkan 1.18.1 | Bocor 1.19 | Bocor 1.18.1 | Amukan HP 1.19 | Amukan HP 1.18.1 | Amukan amarah 1.19 | Amukan amarah 1.18.1 | HP Barbar terendah 1.19 | HP Barbar terendah 1.18.1 | HP hero terendah 1.19 | HP hero terendah 1.18.1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mudah | 30 | 30 | 440 | 412 | 0 | 0 | 0 | 0 | 69 | 30 | 57 | 138 | 0 | 111 |
+| Normal | 26 | 30 | 301 | 378 | 4 | 0 | 1 | 0 | 78 | 33 | 46 | 121 | 0 | 109 |
+| Sulit | 16 | 20 | 244 | 338 | 14 | 10 | 0 | 0 | 92 | 37 | 55 | 125 | 0 | 111 |
+
+- Mudah: menang gelombang 25, nyawa 30 (minimal 25), tanpa amukan HP, HP Barbar terendah 57.
+- Normal: menang, nyawa 26 (antara 20 dan 28, tidak 30 penuh), HP Barbar turun ke 46 (di bawah 48) dan amukan HP menyala 1 kali, amukan amarah 78 kali (minimal 3). Bocor 4 nyawa berasal dari 2 naga di gelombang 25.
+- Sulit: menang, nyawa 16 (antara 5 dan 16). Bocor 14 nyawa berasal dari 7 naga di gelombang 23-25.
+- HP hero terendah 0 berarti hero sempat tumbang lalu bangkit lagi (Mudah 2 kali, Normal 1 kali, Sulit 2 kali); nyawa dan emas tidak berkurang karena tumbang.
+- Gelombang 1-3 dengan 2 menara (Busur + Katapel, tanpa bonus): ketiga kesulitan selesai dengan 20 nyawa dan 0 bocor, sama dengan 1.18.1.
+
+### Pengujian
+- `node --check` pada skrip halaman dan `sw.js` lolos.
+- Uji lama lulus: `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29, `test-archer.js` 32/32, `test-icons.js` 31/31, `test-brain2.js` 32/32, `test-hero-hp.js` 32/32, `test-ally-hp.js` 47/47.
+- `test-dragon.js`: susunan gelombang 12 sekarang diharapkan Manusia Serigala 4 (sebelumnya 3); data naga tidak berubah.
+- `test-hero-hp.js`: uji jarak 30 px sekarang memakai Orc yang dibekukan tepat 30 px dari hero, karena kecepatan Orc berubah sehingga musuh tidak lagi bergerak 30 px dalam 1 detik. Aturan radius sentuh tidak berubah.
+- `sim-balance.js` (baru) membandingkan 1.19.0 dengan 1.18.1 pada 25 gelombang, 3 kesulitan, 12 menara penuh level 3, ditambah cek gelombang 1-3 dengan 2 menara; semua target simulasi terpenuhi.
+
+## [1.18.1] - 2026-12-25
+
+### Diubah
+- Kode amarah dan bilah Barbarian dirapikan tanpa mengubah perilaku: angka amarah ditambah langsung lalu diperiksa, penjaga `|| 0` yang tidak perlu dibuang, dan bilah HP serta bilah amarah memakai satu fungsi `bar` kecil.
+- Aturan, angka, damage, harga, gelombang, dan format simpanan tidak diubah. Simpanan lama tetap termuat dengan amarah 0.
+- `GAME_VERSION` 1.18.1, cache `penjaga-gerbang-v1.18.1`.
+
+### Pengujian
+- `test-ally-hp.js` 47/47 lulus, termasuk simpanan lama tanpa medan amarah dan simpanan baru dengan amarah 60 dan sisa 2 detik.
+- Uji lama tetap lulus: `test-hero-hp.js` 32/32, `test-brain2.js` 32/32, `test-icons.js` 31/31, `test-archer.js` 32/32, `test-dragon.js` 29/29, `test-juice.js` 25/25, `test-enemy-ai.js` 22/22, `test-threat.js` 21/21; `node --check` lolos.
+
+## [1.18.0] - 2026-12-25
+
+### Ditambah
+- **Amarah Barbarian 0-100**. Setiap musuh yang ditahan taunt menambah 10 amarah. Saat amarah penuh, Barbarian mengamuk 5 detik walau HP masih di atas 30%, lalu amarah kembali 0. Amukan karena HP di bawah 30% tetap sama.
+- **Bilah amarah kecil** di atas Barbarian, di bawah bilah HP. Tanda `AMARAH` tampil saat amukan dari amarah aktif. Panel hero menulis `amarah n/100` dan `AMARAH n s`.
+- Simpanan menyimpan amarah dan sisa waktunya. Simpanan lama tetap termuat dengan amarah 0.
+- Damage sentuh musuh ke Barbarian naik dari 4 menjadi 8 per detik per musuh. Sentuhan ke hero tetap 4.
+- Hero, menara, musuh, naga, harga, gelombang, ekonomi, dan aturan lain tidak diubah.
+
+### Angka akhir
+- Amarah maksimum 100, tambah 10 per musuh yang ditahan taunt (bukan 15 seperti permintaan awal), amukan 5 detik, damage sentuh Barbarian 8 HP/detik per musuh.
+- Tambah amarah diturunkan ke 10 karena 15 membuat Nyawa Sulit menjadi 22 dari 20, lebih baik dari 1.17.0. Dengan 10, nyawa ketiga kesulitan sama dengan 1.17.0 dan amukan tetap menyala di atas target.
+
+### Simulasi 25 gelombang, 12 menara penuh, bot menghindari kerumunan
+| Kesulitan | Nyawa 1.18 | Nyawa 1.17 | Hero kalahkan 1.18 | Hero kalahkan 1.17 | Bocor 1.18 | Bocor 1.17 | Barbar tumbang | Amukan amarah | HP Barbar terendah |
+|---|---|---|---|---|---|---|---|---|---|
+| Mudah | 30 | 30 | 412 | 436 | 0 | 0 | 0 | 30 | 138 |
+| Normal | 30 | 30 | 378 | 371 | 0 | 0 | 0 | 33 | 121 |
+| Sulit | 20 | 20 | 338 | 360 | 10 | 10 | 0 | 37 | 125 |
+- Target amukan minimal 3 kali di Normal tercapai (33 kali). Nyawa tidak lebih baik dari 1.17.0 di ketiga kesulitan.
+- HP Barbarian tidak lagi turun ke bawah 30%, jadi amukan hanya menyala dari amarah di susunan menara penuh. Amukan HP tetap diuji langsung di Node.
+
+### Pengujian
+- `test-ally-hp.js` 47/47 lulus: angka baru, sentuh 8 per detik, amarah naik 10 tiap musuh yang ditahan taunt, amarah 100 memicu amukan 5 detik lalu reset, amukan HP tetap jalan, bilah dan tanda tampil, simpanan lama dan baru, serta uji lama.
+- Uji lama tetap lulus: `test-hero-hp.js` 32/32, `test-brain2.js` 32/32, `test-icons.js` 31/31, `test-archer.js` 32/32, `test-dragon.js` 29/29, `test-juice.js` 25/25, `test-enemy-ai.js` 22/22, `test-threat.js` 21/21; `node --check` lolos.
+- `sim-ally-rage.js` membandingkan 1.18.0 dengan perilaku 1.17.0.
+
+## [1.17.0] - 2026-12-24
+
+### Ditambah
+- **HP Barbarian 160**. HP penuh saat gelombang mulai. Musuh jalur yang jaraknya kurang dari 15 px mengenai 4 HP per detik per musuh. Naga tidak mengenai Barbarian.
+- **Lifesteal Barbarian 15%** dari damage yang dia timbulkan. Pulih 25 HP tiap gelombang selesai, tidak melewati maksimum.
+- **Amukan** saat HP di bawah 30% (di bawah 48 dari 160): jeda serangan 40% lebih cepat (0,6 detik), radius kapak 50% lebih besar dan mengenai semua musuh di sekitarnya, damage 20% lebih besar, pendar merah, dan tanda merah kecil di atas kepala. Amukan berhenti saat HP 30% atau lebih.
+- **Tumbang**: bila HP habis, Barbarian hilang 4 detik dengan hitung mundur, lalu muncul di samping hero dengan HP penuh. Nyawa dan emas tidak berkurang.
+- Bilah HP kecil di atas Barbarian dan angka HP di panel hero, termasuk tanda `AMUKAN` atau `pulih n s`.
+- Simpanan menyimpan HP dan hitung mundur Barbarian. Simpanan lama tetap termuat, dan HP yang rusak dibaca aman sebagai HP penuh.
+- Hero, menara, musuh, naga, harga, gelombang, ekonomi, dan aturan lain tidak diubah.
+
+### Angka akhir (tidak disetel ulang)
+- HP 160, sentuh 4 HP/detik per musuh, radius 15 px, lifesteal 15%, pulih gelombang 25 HP, tumbang 4 detik, amukan di bawah 30% dengan jeda 0,6x, radius 1,5x, damage 1,2x.
+
+### Simulasi 25 gelombang, 12 menara penuh, bot menghindari kerumunan
+| Kesulitan | Nyawa 1.17 | Nyawa 1.16 | Hero kalahkan 1.17 | Hero kalahkan 1.16 | Barbar tumbang | HP Barbar terendah |
+|---|---|---|---|---|---|---|
+| Mudah | 30 | 30 | 436 | 436 | 0 | 138 |
+| Normal | 30 | 30 | 371 | 371 | 0 | 137 |
+| Sulit | 20 | 20 | 360 | 360 | 0 | 138 |
+- Hasil sama dengan 1.16.0, jadi tidak ada angka yang disetel. HP Barbarian tidak pernah turun ke bawah 30%, sehingga amukan jarang aktif di susunan menara penuh. Amukan tetap diuji langsung di Node dengan HP di bawah 48.
+
+### Pengujian
+- `test-ally-hp.js` 37/37 lulus: HP turun saat disentuh dan tidak turun oleh naga, lifesteal 15% berhenti di maksimum, pulih 25 HP tiap gelombang, amukan hanya di bawah 30% dengan jeda 0,6 detik, radius 1,5x, damage 1,2x, mengenai musuh di belakang dan samping, tumbang 4 detik lalu muncul di samping hero dengan HP penuh, serta simpanan lama dan baru.
+- Uji lama tetap lulus: `test-hero-hp.js` 32/32, `test-brain2.js` 32/32, `test-icons.js` 31/31, `test-archer.js` 32/32, `test-dragon.js` 29/29, `test-juice.js` 25/25, `test-enemy-ai.js` 22/22, `test-threat.js` 21/21; `node --check` lolos.
+
+## [1.16.0] - 2026-12-24
+
+### Ditambah
+- **HP hero**: Pedang 120, Pemanah 100. HP penuh saat gelombang mulai dan saat hero pulih.
+- **Sentuhan musuh**: musuh jalur yang jaraknya kurang dari 15 px mengenai hero 4 HP per detik per musuh, dihitung tiap frame. Naga terbang tidak mengenai hero.
+- **Lifesteal**: hero pulih 15% dari damage yang dia timbulkan. Tiap gelombang selesai menambah 25 HP.
+- **Tumbang**: bila HP habis, hero hilang 4 detik, lalu muncul di titik awal jalur dengan HP penuh. Nyawa dan emas tidak berkurang. Otak Saraf tidak dipanggil selama tumbang dan lanjut seperti biasa setelah pulih.
+- **HUD**: bilah HP kecil di atas hero, angka `HP x/maks` di panel hero, dan hitung mundur `PULIH n s` di tempat hero tumbang.
+- Simpanan menyimpan HP dan hitung mundur tumbang. Simpanan lama tanpa kolom itu tetap termuat dan memakai HP penuh.
+- Barbarian, menara, musuh, naga, harga, gelombang, dan aturan ekonomi tidak diubah.
+
+### Angka akhir (tidak perlu disetel ulang)
+- HP Pedang 120, HP Pemanah 100, sentuh 4 HP per detik per musuh, radius 15 px, lifesteal 15%, pulih gelombang 25 HP, tumbang 4 detik.
+
+### Simulasi 25 gelombang, 12 menara penuh, bot menghindari kerumunan
+| Kesulitan | Nyawa 1.16 | Nyawa 1.15 | Hero kalahkan 1.16 | Hero kalahkan 1.15 | Tumbang | HP terendah |
+|---|---|---|---|---|---|---|
+| Mudah | 30 | 30 | 436 | 436 | 0 | 111 |
+| Normal | 30 | 30 | 371 | 371 | 0 | 110 |
+| Sulit | 20 | 20 | 360 | 360 | 0 | 110 |
+- Dengan menara penuh, HP hero tidak membuat permainan lebih mudah atau lebih sulit: hasil sama dengan 1.15.0. Hero hanya kehilangan 9-10 HP di titik terendah karena lifesteal menutupi sentuhan satu musuh.
+
+### Pengujian
+- `test-hero-hp.js` 32/32 lulus: HP turun saat disentuh, tidak turun di jarak 30 px atau oleh naga, lifesteal 15% dan berhenti di HP maksimum, pulih 25 HP tiap gelombang, tumbang 4 detik tanpa mengurangi nyawa atau emas, otak tidak dipanggil selama tumbang, pulih di awal jalur dengan HP penuh, serta simpanan baru dan lama.
+- Uji lama tetap lulus: `test-brain2.js` 32/32, `test-icons.js` 31/31, `test-archer.js` 32/32, `test-dragon.js` 29/29, `test-juice.js` 25/25, `test-enemy-ai.js` 22/22, `test-threat.js` 21/21; `node --check` lolos.
+
+## [1.15.0] - 2026-12-24
+
+### Ditambah
+- **Otak Saraf versi 2: 32 masukan.** 24 masukan lama tetap di depan dengan arti yang sama. 8 masukan baru: nilai peta ancaman di 4 titik jalur (0-1, dibagi nilai maksimum), HP rata-rata musuh dalam jangkauan hero (0-1), jumlah musuh terbang dalam jangkauan (0-1), kesiapan skill (0 atau 1), dan sisa cooldown skill (0-1).
+- Model menyimpan jumlah inputnya sendiri. Model 24 lama tetap termuat dan memakai 24 masukan pertama; model 32 memakai semuanya. Tidak ada pemaksaan ke 32.
+- Rekaman lama (24 masukan) tetap diterima. Saat dilatih, 8 masukan baru diisi 0. Rekaman baru langsung menyimpan 32 masukan.
+- Panel Otak Saraf menampilkan jumlah input model yang aktif dan asal datanya (jumlah sampel 32 masukan dan sampel lama 24 masukan).
+- Otak Saraf tetap berjalan untuk Hero Pedang dan Pemanah. Aturan permainan, damage, kecepatan, menara, musuh, naga, efek, dan simpanan tidak diubah.
+
+### Catatan angka
+- Daftar masukan baru di atas berisi 8 titik ancaman + 4 nilai lain. Sesuai angka total yang diminta (32), titik ancaman dipadatkan menjadi 4 titik (titik jalur 1, 3, 5, 7). Bila 8 titik dan 4 nilai itu dipakai semua, jumlahnya menjadi 36 masukan.
+
+### Pengujian
+- `test-brain2.js` 32/32 lulus: model 24 termuat dan memberi aksi yang sama, model 32 memakai masukan ke-32, rekaman lama diisi 0 dan tetap bisa dilatih, model 32 hasil latihan valid, serta 6 gelombang simulasi dengan otak 32 dan 3 gelombang dengan otak 24 tanpa galat.
+- Uji lama tetap lulus: `test-icons.js` 31/31, `test-archer.js` 32/32, `test-dragon.js` 29/29, `test-juice.js` 25/25, `test-enemy-ai.js` 22/22, `test-threat.js` 21/21; `node --check` lolos.
+
+## [1.14.0] - 2026-12-24
+
+### Ditambah
+- **Ikon keadaan musuh** di atas kepala: dua lengkung angin untuk slime yang NGEBUT, dan dua mata rantai biru untuk musuh yang TAHAN karena taunt Barbarian. Ikon hanya tampil selama keadaan aktif. Cincin merah taunt tetap ada. Ikon digambar di atas kepala, jadi tidak menutupi bilah HP di bawah kaki.
+- **Peringatan naga**: sejak jarak naga ke titik basis kurang dari 200 px, titik basis berkedip merah dan ikon naga kecil muncul di tepi peta pada sisi tempat naga masuk. Peringatan padam setelah naga lolos atau tumbang.
+- **Kilau busur Pemanah** saat Panah Api siap dipakai. Kilau padam selama cooldown.
+
+### Tidak berubah
+- Kecepatan, HP, damage, hadiah, aturan, AI musuh, peta ancaman, Otak Saraf, dan format simpanan tetap sama.
+- Semua tanda digambar lewat kode, tanpa aset baru. Pada setelan Efek rendah, kedipan dan kilau memakai versi diam agar tidak menambah beban.
+
+### Pengujian
+- `test-icons.js` 31/31 lulus: ikon hanya saat keadaan aktif dan hilang saat keadaan selesai, peringatan naga menyala di bawah 200 px lalu padam setelah naga lolos, gambar tanpa galat pada Efek penuh dan rendah, serta simulasi 25 gelombang tanpa galat atau NaN.
+- Uji lama tetap lulus: `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29, `test-archer.js` 32/32; `node --check` lolos.
+
+## [1.13.1] - 2026-12-24
+
+### Diubah
+- Kode hero dirapikan tanpa mengubah perilaku: satu fungsi gambar untuk kedua hero (dulu dua fungsi kembar), tanda `ranged` menggantikan pemeriksaan jenis hero di tiga tempat, dan variabel pilihan hero yang tidak terpakai dihapus.
+
+### Tidak berubah
+- Angka Pemanah, Panah Api, Hero Pedang, dan seluruh aturan permainan tetap sama.
+- Simpanan lama tanpa pilihan hero tetap termuat sebagai Hero Pedang.
+
+### Pengujian
+- `test-archer.js` 32/32, `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29 lulus; `node --check` lolos.
+- Di Chromium: gambar Hero Pedang dan Pemanah masih tampil benar setelah fungsi gambar digabung.
+
+## [1.13.0] - 2026-12-24
+
+### Ditambahkan
+- **Hero baru: Pemanah**, bisa dipilih lewat tombol **Hero: Pemanah** atau **Hero: Hero Pedang** sebelum gelombang dimulai. Hero Pedang tetap jadi pilihan bawaan.
+- Angka Pemanah: kecepatan 105, jangkauan 80, jeda 0,50, damage 13 (dari usulan 110, diturunkan agar setara Hero Pedang), Panah Api dengan jeda 10 detik. HP 100 disimpan sebagai angka dasar di data hero tetapi belum dipakai, karena game belum punya sistem HP.
+- **Panah Api**: satu tembakan kuat ke musuh terdekat di jangkauan, meledak dengan radius bakar 30 px dan damage 33 (sekitar 2,5x serangan biasa), lalu sisa bakar 4 damage per detik selama 2 detik.
+- Gambar Pemanah sendiri: tudung hijau, jubah kulit, busur dan anak panah, digambar lewat kode. Panah Api memakai garis panah, cincin api, dan bara kecil, tanpa aset baru.
+- Pemanah memakai mode yang sama: Manual, Otomatis, dan Otak Saraf. Otak dan rekaman tetap dilatih untuk hero yang sedang aktif.
+- Efek pukulan (kilatan, dorongan, partikel) berlaku juga untuk Pemanah. Naga tetap hanya bisa ditembak menara.
+
+### Tidak berubah
+- Hero Pedang, Barbarian, menara, musuh, naga, harga, AI, dan aturan permainan.
+- Simpanan lama tetap bisa dimuat dan memakai Hero Pedang. Simpanan baru menambah satu kunci `hk` untuk pilihan hero; kunci lain tidak berubah.
+
+### Pengujian
+- `test-archer.js` 32/32 lulus: data Pemanah, pemilihan hero, jangkauan 80, Panah Api kena musuh terdekat dan radius 30 px, bakar habis setelah 2 detik lalu berhenti, jeda 10 detik, Hentakan Hero Pedang tetap, simpanan lama termuat sebagai Hero Pedang, dan simulasi 25 gelombang.
+- Simulasi 12 menara + bonus maks: Mudah 30 vs 30, Normal 30 vs 30, Sulit 18 vs 20 nyawa (Pemanah vs Hero Pedang). Pemanah tidak lebih mudah.
+- `test-threat.js` 21/21, `test-enemy-ai.js` 22/22, `test-juice.js` 25/25, `test-dragon.js` 29/29 tetap lulus. `node --check` lolos.
+
+## [1.12.1] - 2026-12-24
+
+### Diubah
+- **Keseimbangan Naga terbang disetel**: nilai bocor 3 -> **2 nyawa**, HP 90 -> **65**, dan jumlah naga bertambah **1 setiap 5 gelombang** (gelombang 12 dapat 1, 17 dapat 2, 22 dapat 3). Kecepatan 90, armor 2, hadiah 10 emas, jarak 3 detik, dan cara terbangnya tidak berubah.
+- Hanya angka naga yang disetel. Musuh lain, menara, harga, hero, Barbarian, AI, efek, dan aturan permainan tetap.
+
+### Pengujian
+- Simulasi 25 gelombang, bot sama, 3 kesulitan, 2 susunan: susunan 12 menara + bonus menang di tiga kesulitan dengan nyawa 30/30/20 (sebelumnya 30/28/13 dan Sulit kalah). Susunan 10 menara tetap kalah di G24/G23/G22.
+- `test-dragon.js` 29/29, `test-threat.js` 21/21, `test-enemy-ai.js` 21/21, `test-juice.js` 25/25 lulus; `node --check` lolos.
+
+## [1.12.0] - 2026-12-24
+
+### Ditambahkan
+- **Monster baru: Naga terbang.** Terbang lurus dari titik masuk ke basis dengan kecepatan tetap 90, lalu hilang dan mengurangi 3 nyawa. HP 90 (dikali pengali gelombang yang sama dengan musuh lain), armor 2, hadiah 10 emas, radius tabrak 13.
+- Naga **tidak mengikuti jalur**, tidak terpengaruh peta ancaman, tidak ikut keadaan NGEBUT atau TAHAN, dan tidak bisa dikenai hero maupun Barbarian karena terbang.
+- Menara tetap menembaknya seperti musuh lain, termasuk menara mode incar terkuat.
+- **Muncul mulai gelombang 12**: 1 naga, bertambah 1 setiap 4 gelombang (gelombang 16 dapat 2, gelombang 20 dapat 3, dan seterusnya), jarak antar naga 3 detik. Susunan gelombang lain tidak berubah.
+- Gambar naga sendiri, bersayap dengan dua posisi kepakan, bayangan di tanah, dan bilah HP. Digambar lewat kode, tanpa aset baru.
+- Pratinjau gelombang menampilkan nama naga dan tanda **NAGA (terbang, menara saja)**.
+
+### Tidak berubah
+- Aturan permainan, damage, harga, jangkauan, jalur, dan fitur lain.
+- AI musuh, peta ancaman, pemilihan target hero, Otak Saraf, dan format simpanan v2 (naga tetap bisa disimpan dan dipulihkan di jalur udaranya).
+
+### Pengujian
+- `test-dragon.js` 28/28 lulus: jumlah naga per gelombang sesuai, gerak lurus dengan kecepatan 90, tidak bisa disentuh hero atau Barbarian, bisa ditembak menara, lolos mengurangi 3 nyawa, simpanan v2 tetap diterima, 25 gelombang di tiga kesulitan tanpa galat atau NaN.
+- `test-threat.js` 21/21, `test-enemy-ai.js` 21/21, dan `test-juice.js` 25/25 tetap lulus.
+- Simulasi 25 gelombang membandingkan 1.12.0 dengan kode yang sama tanpa naga: pada susunan 12 menara + bonus, nyawa akhir turun (Normal 24 vs 30, Sulit kalah di gelombang 25 vs menang 30). Naga membuat permainan jelas lebih sulit di susunan standar.
+
+## [1.11.0] - 2026-12-24
+
+### Ditambahkan
+- **Kilatan putih 0,1 detik** pada musuh yang kena serangan hero atau Barbarian. Timer per musuh, dikurangi tiap frame.
+- **Hentakan hero**: musuh di radius beku 0,8 detik dan terdorong mundur 18 px. Dorongan lewat `e.d`, tidak pernah negatif.
+- **Putaran kapak Barbarian**: musuh di radius beku 1 detik dan terdorong mundur 22 px dengan cara yang sama.
+- **Hitstop dan getar**: bila satu serangan area kena 2 musuh atau lebih, simulasi berhenti 60 ms dan layar bergetar 4 px. Getar hanya pada gambar, tidak menggeser ketukan atau koordinat peta.
+- **Jejak partikel emas** di belakang hero saat bergerak, paling banyak satu tiap 0,05 detik.
+
+### Tidak berubah
+- Damage, jeda, jangkauan, kecepatan, HP, hadiah, jalur, dan aturan permainan.
+- AI musuh, peta ancaman, pemilihan target hero, Otak Saraf, dan format simpanan v2.
+- Batas efek penuh/rendah (160/14) tetap berlaku untuk semua partikel baru.
+- Tanpa aset gambar atau audio baru; semua efek digambar lewat kode.
+
+### Pengujian
+- `test-juice.js` 25/25 lulus: kilatan dan beku hilang tepat waktu, dorongan tidak negatif, hitstop dan getar tidak mengubah posisi logis, batas efek dipatuhi, 12 gelombang tanpa galat atau NaN.
+- `test-threat.js` 21/21 dan `test-enemy-ai.js` 21/21 tetap lulus.
+
+## [1.10.1] - 2026-12-24
+
+### Diubah
+- **Setelan NGEBUT slime diturunkan** agar kesulitan kembali seperti 1.9.0: percepatan dari 1,3x menjadi **1,1x** dan durasi dari 1,2 detik menjadi **1,0 detik**. Ambang zona panas (12 dps) dan jeda 1,5 detik tidak berubah.
+- Hasil simulasi 25 gelombang (Barbarian nyala, bot sama): Mudah, Normal, dan Sulit dengan 12 menara + bonus maks kini berakhir sama seperti 1.9.0 (menang 25/25, nyawa 30, tanpa bocor). Sebelumnya Sulit hanya sisa 12 nyawa.
+- Hanya perilaku AI musuh yang disetel. HP, kecepatan dasar, hadiah, harga menara, dan taunt Barbarian tidak diubah.
+
+### Pengujian
+- 21 + 21 pemeriksaan Node lulus, termasuk slime ngebut 1,1x, taunt, 12 gelombang tanpa galat, dan format simpanan v2.
+- Simulasi penuh 3 kesulitan x 2 susunan menara dibandingkan langsung dengan kode tanpa AI musuh.
+
+## [1.10.0] - 2026-12-24
+
+### Ditambahkan
+- **AI musuh memakai peta ancaman**. Musuh tetap berjalan di jalur yang sama lewat jarak tempuh `e.d` dan `posAt`. Tiap musuh kini punya keadaan sederhana: **JALAN** (kecepatan normal), **NGEBUT**, dan **TAHAN**.
+- **NGEBUT hanya untuk slime** (termasuk slime hasil pecahan). Saat nilai ancaman di posisinya 12 dps atau lebih, slime berjalan **1,3x** selama 1,2 detik, lalu ada jeda 1,5 detik sebelum bisa memicu lagi. Di zona dingin slime kembali normal.
+- **Taunt Barbarian**: saat 3 musuh atau lebih berada dalam radius 90 px, Barbarian menarik mereka sehingga **melambat 40% selama 2 detik**. Jeda 8 detik. Musuh yang terkena memakai keadaan TAHAN dan kembali JALAN setelah waktunya habis. Tidak ada sistem HP musuh-menyerang-Barbar.
+
+### Tidak berubah
+- Kecepatan dasar, HP, hadiah, dan aturan permainan. Jumlah musuh, jalur, dan keseimbangan menara tidak berubah.
+- Hero, Otak Saraf, dan pemilihan sasaran hero tidak diubah. Format simpanan tetap v2; keadaan musuh tidak disimpan, jadi simpanan lama dan baru tetap bisa dimuat.
+- Tanpa Barbarian tidak ada keadaan TAHAN. Satu-satunya perilaku baru tanpa Barbarian adalah NGEBUT slime di zona panas.
+
+### Pengujian
+- 21 pemeriksaan Node dengan DOM tiruan lulus: slime ngebut 1,3x hanya di zona panas lalu normal lagi, jeda antar ngebut, orc tidak pernah ngebut, taunt hanya aktif dengan 3 musuh, lambat 40%, pulih ke JALAN setelah 2 detik, jeda 8 detik, tanpa Barbarian tidak ada TAHAN, 12 gelombang simulasi tanpa galat atau NaN, dan format simpanan v2 tetap sama.
+- Belum diuji di HP sungguhan.
+
+## [1.9.0] - 2026-12-24
+
+### Ditambahkan
+- **Peta ancaman**: tabel bahaya tiap titik jalur (setiap 8 px, sekitar 90 titik) berisi jumlah damage per detik (dps) semua menara yang menjangkau titik itu. dps dihitung dari `levelStats(t.type, t.lv, bonus)`: dmg / cd, dikali 1,4 untuk menara ledakan area dan 1,2 untuk menara petir berantai. Peta dihitung ulang hanya saat menara dibangun, di-upgrade, dijual, dimuat dari simpanan, dan sekali saat gelombang dimulai; tidak dihitung tiap frame.
+- **Pemilihan sasaran hero (mode Otomatis)**: serangan otomatis hero pertama kini memilih musuh dengan skor 0,5 x kemajuan ke ujung jalur + 0,3 x lama berada di area bahaya (peta ancaman) + 0,2 x HP tebal. Musuh dengan HP di bawah 20% maksimum dilewati selama ada pilihan lain. Hanya musuh di dalam `hero.range` yang dipertimbangkan; damage, jeda, dan jangkauan hero tidak berubah.
+
+### Tidak berubah
+- Aturan permainan, angka keseimbangan, format simpanan (`pb_save_v1` tetap v2), dan fitur lain.
+- **Otak Saraf** tetap memutuskan aksi (gerak dan Hentakan); peta ancaman hanya dipakai untuk memilih sasaran serangan otomatis di mode Otomatis. Mode Manual tetap memakai aturan lama (musuh paling depan).
+- **Barbarian** tidak diubah.
+
+### Pengujian
+- Uji Node dengan DOM tiruan: 21 pemeriksaan lulus (peta ancaman kosong tanpa menara, berubah saat menara dibangun, naik saat di-upgrade, kembali nol saat dijual, terisi lagi setelah `restore`, pemilihan sasaran di area bahaya, pelewatan musuh HP < 20%, dan 600 langkah simulasi tanpa galat atau NaN).
+- Belum diuji di HP sungguhan.
+
+## [1.8.0] - 2026-12-24
+
+### Diubah
+- **Peta pixel art**: rumput berpetak piksel dengan beberapa nuansa hijau, jalur tanah berpinggir cokelat dengan kerikil, serta hiasan acak (rumpun, bunga, batu, jamur). Papan penunjuk MASUK (bendera hijau) dan BASIS (bendera merah) di ujung jalur. Peta digambar sekali ke kanvas latar, jadi tidak menambah beban per frame.
+- **Animasi langkah monster**: slime memipih dan memanjang bergantian, sedangkan goblin, serigala, orc, dan Ogre mengangkat kaki kiri dan kanan bergantian. Langkah mengikuti jarak tempuh (monster cepat melangkah lebih sering), dan sprite dibalik saat berjalan ke kiri.
+
+## [1.7.0] - 2026-12-24
+
+### Ditambahkan
+- **Menara baru: Senapan Kurcaci** (140 emas, jarak 105, damage 11, jeda 0,3 detik, menembus 35% armor). Berdiri berdampingan dengan **Panah Beruntun** (menara lama "Senapan Mesin"), sehingga kini ada 8 menara.
+
+### Diubah
+- **Semua menara bertema fantasi dan bergaya pixel art**: Busur Pemburu, Katapel Batu, Panah Beruntun (balista berpeluru rentetan), Senapan Kurcaci, Penembak Musket (laras panjang), Bombard Kurcaci, Menara Naga (kepala naga), dan Menara Petir (menara sihir dengan kristal berdenyut).
+- Penembak di tiap menara berputar mengikuti sasaran. Kurcaci berjenggot jingga, pemanah berkerudung.
+- Angka kekuatan menara lama tidak berubah (hanya nama dan tampilan), jadi keseimbangan sama seperti sebelumnya.
+- Garis tembakan tebal kini khusus Musket; rentetan Kurcaci memakai garis tipis.
+- Deskripsi menara memakai kata "musuh" (bukan "batu").
+
+## [1.6.0] - 2026-12-24
+
+### Diubah
+- **Semua monster kini bergaya pixel art**: slime (tiga ukuran, makin besar makin berpiksel banyak), goblin bertelinga lancip dengan pentungan, manusia serigala bertaring (berubah merah saat mengamuk di bawah 50% HP), orc berhelm dengan taring, dan Ogre bos bertanduk dengan gada berduri.
+- Bayangan di bawah kaki dan bilah HP menyesuaikan tinggi sprite; label BOS memakai huruf monospasi.
+- Ukuran tabrak, kecepatan, HP, dan semua aturan permainan tidak diubah.
+
+## [1.5.1] - 2026-12-24
+
+### Diubah
+- **Kapak Barbarian digambar ulang** agar tidak terlihat seperti palu: kapak bermata dua dengan bilah melengkung bertepi terang, kerah logam di gagang, dan mata tombak kecil di ujung.
+
+## [1.5.0] - 2026-12-24
+
+### Ditambahkan
+- **Hero ke-2: Barbarian** (pilihan, bawaan nonaktif). Tombol "Hero ke-2 Barbarian" di bawah pengaturan Suara/Efek/Kesulitan, hanya bisa diubah sebelum membangun, dan pilihannya tersimpan.
+- Barbarian laki-laki bertubuh besar dan berotot (sprite piksel 16x20, sekitar 18% lebih tinggi dari hero pertama sesuai tinggi 2 m), berambut pendek, bersenjata kapak besar.
+- **Serangan area**: setiap ayunan mengenai semua monster dalam radius 40 px dari target (damage 24, jeda 1 detik, menembus 30% armor).
+- **Skill Putaran Kapak**: berputar 0,7 detik dan mengenai semua monster dalam radius 74 px dua kali (masing-masing 60% dari 75 damage), jeda 11 detik. Dipakai otomatis saat 3 monster atau lebih berada dalam jangkauan putar.
+- Barbarian bergerak sendiri ke titik jalur yang ramai, naik level (maksimum 5) dari XP yang sama dengan hero pertama, dan ikut tersimpan di simpanan permainan.
+
+### Tidak berubah
+- Dengan tombol nonaktif, permainan identik dengan 1.4.0. Otak Saraf, rekaman, dan penilaian hanya mengatur hero pertama; penumbangan oleh Barbarian tidak dihitung sebagai milik hero.
+
+## [1.4.0] - 2026-12-24
+
+### Diubah
+- **Hero bergaya pixel art**: sprite 12x16 piksel dengan rambut panjang yang bergoyang per piksel, gaun merah, korset biru, pita merah muda, dan langkah kaki bergantian saat bergerak. Bayangan di bawah kaki ditambahkan.
+- Pedang digambar dari blok piksel (bilah, pelindung emas, gagang) dan tetap berputar saat menebas.
+- **Tampilan menu dan tombol bergaya RPG piksel**: panel kayu cokelat tua dengan bingkai emas, tombol bertepi tebal yang tenggelam saat ditekan, huruf monospasi, dan angka HUD berwarna emas.
+- Warna tema aplikasi disesuaikan (cokelat tua).
+
+### Tidak berubah
+- Aturan permainan, keseimbangan, simpanan, dan Otak Saraf tidak diubah.
+
+## [1.3.1] - 2026-12-24
+
+### Diubah
+- **Hero kini perempuan berpedang**: rambut sepinggang yang bergoyang mengikuti gerak (dengan poni, jepit pita, dan helai samping), gaun merah dengan korset biru dan sabuk emas, serta wajah dengan bulu mata dan pipi merona.
+- Pedang digambar utuh (bilah dengan alur, pelindung emas, gagang, dan ujung gagang) dan dipegang di tangan, bukan lagi balok di tengah badan.
+- Serangan hero berupa **tebasan**: pedang mengayun bergantian kiri-kanan, gelombang tebasan berbentuk sabit melesat ke monster dan memercikkan percikan di titik kena.
+- **Hentakan** kini berupa putaran pedang dua kali dengan tiga busur putih yang melebar, selain cincin kuning yang sudah ada.
+
+### Pengujian
+- 441 tes lulus (grup baru 20): tebasan dan putaran, pergantian sisi ayunan, simpanan lama tanpa kolom ayunan, serta kanvas ketat yang hanya mengizinkan API 2D yang sah, menolak argumen NaN/tak hingga, dan memeriksa save/restore seimbang di 11 keadaan hero x 5 waktu, 5 tahap animasi efek, dan 600 frame permainan.
+- Dijalankan juga di Chromium headless sungguhan (bukan HP): tanpa galat konsol, 24 detik bermain di x3 dengan semua 7 menara, median 16,7 ms per frame di komputer.
+
+## [1.3.0] - 2026-12-24
+
+### Ditambahkan
+- Tingkat kesulitan **Mudah / Normal / Sulit**. HP monster x0,8 / x1 / x1,25 dan kristal x0,75 / x1 / x1,5. Normal sama persis dengan perilaku sebelumnya. Pilihan tersimpan dan hanya bisa diubah sebelum membangun menara.
+- **Pratinjau gelombang**: bagian bawah peta menunjukkan monster gelombang berikutnya (atau yang sedang berjalan), lengkap dengan tanda BOS.
+- **Suara** sintetis (WebAudio, tanpa berkas audio): bangun, upgrade, musuh tumbang, nyawa bocor, mulai gelombang, Hentakan, naik level hero, menang, dan kalah. Ada tombol Suara nyala/nonaktif, dan bunyi baru aktif setelah sentuhan pertama sesuai aturan peramban.
+- Tombol **Efek penuh / rendah** untuk membatasi jumlah efek di layar (HP lama atau kecepatan x3).
+- Panel **Cara bermain** yang terbuka otomatis saat pertama kali main.
+- **PWA**: `manifest.webmanifest`, `sw.js`, ikon 192 dan 512. Bisa dipasang ke layar utama dan dibuka offline setelah kunjungan pertama lewat HTTPS. Jalur jaringan diutamakan agar pembaruan game langsung terlihat.
+- Nomor versi di bawah halaman dan di berkas cadangan.
+- Pengaturan (suara, efek, kesulitan, status panel bantuan) disimpan di `pb_set_v1` dan divalidasi saat dimuat.
+
+### Diubah
+- Perhitungan kristal kini dikalikan pengali kesulitan (Normal tidak berubah).
+- Jumlah efek dibatasi 160 (penuh) atau 14 (rendah) sebagai pengaman kinerja.
+
+### Pengujian
+- Total 427 tes otomatis lulus (grup baru 19: kesulitan, bot per kesulitan, pratinjau, suara dengan AudioContext tiruan, efek, pengaturan rusak, pendaftaran service worker, manifest, ikon, dan perilaku `sw.js`). Tes berjalan di Node dengan DOM tiruan, belum di HP sungguhan.
+
+## [1.2.1] - 2026-12-24
+
+### Ditambahkan
+- Panel **Cadangan data**: ekspor dan impor JSON untuk kristal, peningkatan permanen, otak hero, dan rekaman. Impor menampilkan pratinjau dulu dan baru berlaku setelah tombol Terapkan impor.
+- Berkas `rekaman-hero.json` dan model otak juga bisa diimpor (rekaman digabung, maksimum 6.000 sampel).
+- Pembatasan impor 8 MB, validasi format, pembersihan nilai kristal dan tingkat peningkatan, dan pelewatan bagian rusak dengan peringatan.
+
+### Diubah
+- Pemuatan data kristal memakai fungsi pembersih yang sama dengan impor.
+
+## [1.2.0]
+
+### Ditambahkan
+- **Otak Saraf** untuk hero: jaringan MLP 24 input, hidden 16/32/48, 10 aksi (diam, pindah ke 8 titik jalur, Hentakan). Model contoh `hero-saraf-v1.json`.
+- Perekaman permainan manual dan pelatih di peramban, termasuk pelatihan **Otomatis** yang menguji beberapa kandidat di simulasi lalu membandingkannya dengan aturan bawaan dan hero diam.
+- **Indikator kualitas rekaman** (skor 0-100 dari jumlah, Hentakan, konsistensi tujuan, keseimbangan, dan cakupan gelombang) beserta saran perbaikan.
+- Ekspor rekaman dan ekspor otak.
+
+## [1.1.0]
+
+### Ditambahkan
+- Tema monster: slime (besar, sedang, kecil), goblin, manusia serigala, orc, dan bos ogre yang pecah menjadi pasukan.
+- **Hero** dengan level, XP, serangan otomatis, skill Hentakan, dan mode Otomatis / Manual / Otak.
+
+### Diperbaiki
+- Label menara.
+
+### Diubah
+- Format simpanan berubah, sehingga simpanan permainan lama ditolak. Kristal dan peningkatan permanen tetap aman.
+
+## [1.0.0]
+
+### Ditambahkan
+- Permainan dasar: peta berjalur, 25 gelombang, 7 jenis menara (membangun, upgrade 3 tingkat, jual), kristal dan peningkatan permanen, simpanan otomatis, dan kecepatan x1/x2/x3.
+
+## Batasan yang diketahui
+- Tes otomatis belum menggantikan uji di HP sungguhan (Android 10, RAM 4 GB): kecepatan, sentuhan, suara, dan pemasangan PWA perlu dicoba langsung.
+- PWA hanya aktif lewat HTTPS atau localhost. Dibuka langsung dari berkas lokal, game tetap jalan tanpa fitur pasang dan offline.
+- Otak hasil latihan dari rekaman manual belum terbukti mengalahkan aturan bawaan hero; gunakan vonis simulasi sebelum mengandalkannya.

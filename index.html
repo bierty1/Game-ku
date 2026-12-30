@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#1a120d" /><link rel="manifest" href="manifest.webmanifest" /><link rel="icon" href="icon-192.png" />
+<title>Penjaga Gerbang</title>
+<style>
+:root{--bg:#1a120d;--surface:#2a1c13;--s2:#46301f;--border:#c9a14a;--text:#f3e6c4;--muted:#b9a57c;--accent:#e0b04a;--danger:#ff7b6b;--ok:#6fcf6a;--dk:#0e0805}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Courier New",ui-monospace,monospace;font-weight:700;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-font-smoothing:none}
+.app{max-width:420px;margin:0 auto;padding:8px}
+h1{font-size:18px;margin:2px 4px 8px;color:#ffd770;letter-spacing:1px;text-shadow:2px 2px 0 var(--dk)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.hud div{background:var(--surface);border:2px solid var(--border);border-radius:2px;padding:4px 4px 5px;text-align:center;font-size:10px;color:var(--muted);box-shadow:inset 0 0 0 2px var(--dk),2px 2px 0 var(--dk);text-transform:uppercase}
+.hud b{display:block;font-size:16px;color:#ffd770;text-shadow:1px 1px 0 var(--dk)}
+canvas{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto;border-radius:2px;border:3px solid var(--border);box-shadow:0 0 0 3px var(--dk),4px 4px 0 3px var(--dk);touch-action:pan-y;background:#f7f5ee}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.btn{border:2px solid var(--dk);background:var(--s2);color:var(--text);padding:9px 6px;border-radius:2px;font:inherit;font-size:12px;box-shadow:inset 0 0 0 2px var(--border),inset 0 -4px 0 2px rgba(0,0,0,.35),0 3px 0 var(--dk);transition:none;position:relative}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--border),inset 0 -1px 0 2px rgba(0,0,0,.35),0 0 0 var(--dk)}
+.btn:disabled{opacity:.5;filter:grayscale(.5)}
+.btn-primary{background:#c9922c;color:#2a1805;box-shadow:inset 0 0 0 2px #ffe08a,inset 0 -4px 0 2px rgba(0,0,0,.3),0 3px 0 var(--dk)}.btn-danger{color:var(--danger);background:#3a1a14}
+.btn-sm{padding:5px 8px;font-size:11px}
+#btnWave{grid-column:1/-1;background:#3f8f3a;color:#eaffd9;font-size:15px;padding:12px;text-shadow:1px 1px 0 #14340f;box-shadow:inset 0 0 0 2px #a6f08c,inset 0 -4px 0 2px rgba(0,0,0,.3),0 3px 0 var(--dk)}
+select.btn{appearance:none;-webkit-appearance:none;text-align:center}
+#panel{background:var(--surface);border:2px solid var(--border);border-radius:2px;padding:8px;display:grid;gap:6px;min-height:70px;box-shadow:inset 0 0 0 2px var(--dk),3px 3px 0 var(--dk)}
+#panel .muted{color:var(--muted);font-size:12px}.mrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dotted #5a4128;font-size:12px}#panel .tw{text-align:left;padding:7px 8px;font-size:12px}
+details{border-radius:2px!important;border:2px solid var(--border)!important;box-shadow:inset 0 0 0 2px var(--dk),3px 3px 0 var(--dk)}
+summary{color:#ffd770;cursor:pointer;font-size:13px}
+input[type=file]{font:inherit;font-size:12px;color:var(--text)}
+.muted{font-size:12px}.box{margin-top:8px;background:var(--surface);padding:8px}.my6{margin:6px 0}.pre-line{white-space:pre-line}.row-tight{margin:6px 0}.lbl{font-size:12px}
+.hero-info{margin:-2px 2px 8px}.wave-info{margin:6px 2px;min-height:15px}.span-all{grid-column:1/-1}.lh15{line-height:1.5}.sep{border:0;border-top:1px solid var(--border);margin:10px 0}.fs13{font-size:13px}.my4{margin:4px 0}.ctr-top{text-align:center;margin-top:8px}.ver-line{text-align:center;font-size:11px;margin:10px 0 4px}.hide{display:none}
+</style></head><body><div class="app">
+<h1>Penjaga Gerbang</h1>
+<div class="hud"><div>Nyawa<b id="hLives">20</b></div><div>Emas<b id="hGold">170</b></div><div>Gelombang<b id="hWave"></b></div><div>Terbaik<b id="hBest">0</b></div></div>
+<canvas id="cv" width="360" height="440"></canvas>
+<div class="row"><button class="btn" id="btnWave">Mulai gelombang 1</button><button class="btn" id="btnSpeed">Kecepatan x1</button><button class="btn" id="btnPause">Jeda</button><button class="btn" id="btnAuto">Otomatis: nonaktif</button></div>
+<div class="row"><button class="btn" id="btnHeroPick">Hero: Pedang</button><button class="btn" id="btnHeroMode">Hero: Otomatis</button><button class="btn" id="btnHeroMove">Gerakkan Hero: nonaktif</button><button class="btn" id="btnSkill">Hentakan (siap)</button></div>
+<div class="muted hero-info" id="heroInfo"></div>
+<div class="muted wave-info" id="waveInfo"></div>
+<div class="row"><button class="btn" id="btnSound">Suara: nyala</button><button class="btn" id="btnFx">Efek: penuh</button><select class="btn" id="selDiff" aria-label="Tingkat kesulitan"><option value="mudah">Mudah</option><option value="normal" selected>Normal</option><option value="sulit">Sulit</option></select></div>
+<div class="row"><button class="btn span-all" id="btnAlly">Hero ke-2 Barbarian: nonaktif</button></div>
+<details id="helpBox" class="box my6"><summary>Cara bermain</summary>
+<div class="muted my6 lh15">1) Ketuk petak kosong di peta untuk membangun menara, lalu ketuk menara untuk upgrade atau jual. 2) Tekan Mulai gelombang. Bagian "Berikutnya" di bawah peta menunjukkan monster yang akan datang. 3) Monster yang lolos mengurangi nyawa; jika nyawa habis, basis jebol. 4) Hero menyerang otomatis; Hentakan (Hero Pedang) atau Panah Api (Pemanah) adalah skill damage area. 5) Kristal dari tiap permainan dipakai untuk peningkatan permanen. 6) Kesulitan hanya bisa diubah sebelum membangun. 7) Cadangkan kemajuan lewat panel Cadangan data.</div></details>
+<div id="panel"></div>
+<details id="heroBox" class="box"><summary>Otak Saraf untuk Hero</summary>
+<div class="muted my6">Muat model .json bergaya Saraf (MLP datar): inputs 24 (versi 1) atau 32 (versi 2), outputs 10, activation tanh atau relu, W1/b1/W2/b2. Model menyimpan jumlah inputnya sendiri. Versi 2 menambah 8 masukan: ancaman di 4 titik jalur, HP rata-rata musuh dalam jangkauan, jumlah musuh terbang dalam jangkauan, kesiapan skill, dan sisa cooldown skill. Tanpa model, hero memakai aturan bawaan. Aksi: 0 diam, 1-8 pindah ke titik jalur, 9 skill (Hentakan atau Panah Api).</div>
+<input type="file" id="heroFile" accept=".json,application/json" /><div id="heroStat" class="muted my6"></div><div class="row"><button class="btn" id="heroClear">Hapus otak</button><button class="btn" id="brainExport">Ekspor otak</button></div>
+<hr class="sep">
+<div class="fs13"><b>Latih otak dari permainan Anda</b></div>
+<div class="muted my4">1) Nyalakan Rekam dan pilih Hero: Manual. 2) Main: ketuk "Gerakkan Hero" lalu ketuk peta, dan pakai skill. 3) Setelah minimal 200 sampel, tekan Latih. Otak baru langsung aktif dan tersimpan.</div>
+<div class="row"><button class="btn" id="recToggle">Rekam: nonaktif</button><button class="btn" id="recClear">Hapus rekaman</button><button class="btn" id="recExport">Ekspor rekaman</button></div>
+<div class="muted my6" id="recInfo"></div>
+<div class="muted my6" id="recSrc"></div>
+<div class="muted my6 pre-line" id="recQual"></div>
+<div class="row row-tight"><label class="lbl">Mode <select id="trainMode"><option value="oto" selected>Otomatis (coba beberapa, pilih terbaik di simulasi)</option><option value="manual">Manual (pakai pilihan di samping)</option></select></label></div>
+<div class="row row-tight"><label class="lbl">Hidden <select id="trainHidden"><option value="0">ikuti otak aktif</option><option>16</option><option selected>32</option><option>48</option></select></label>
+<label class="lbl">Epoch <select id="trainEpochs"><option>20</option><option selected>40</option><option>80</option></select></label>
+<label class="lbl">Campur aturan <select id="trainMix"><option value="0" selected>0%</option><option value="30">30%</option><option value="60">60%</option></select></label></div>
+<div class="row"><button class="btn btn-primary" id="trainGo">Latih otak dari rekaman</button><button class="btn" id="trainStop">Berhenti</button><button class="btn hide" id="trainForce">Aktifkan paksa</button></div>
+<div class="muted my6 pre-line" id="trainTable"></div>
+<div class="muted my6" id="trainStat"></div></details>
+<details id="metaBox" class="box"><summary>Peningkatan permanen &bull; Kristal <b id="mCry">0</b></summary>
+<div class="muted my6">Kristal didapat saat permainan berakhir atau diulang (gelombang selesai, bonus menang, musuh tumbang). Berlaku untuk permainan berikutnya.</div>
+<div id="metaList"></div><div class="muted my6" id="mNote"></div><button class="btn" id="mReset">Atur ulang (kembalikan semua kristal)</button></details>
+<details id="bkBox" class="box"><summary>Cadangan data &bull; Ekspor / Impor JSON</summary>
+<div class="muted my6">Cadangan berisi kristal, peningkatan permanen, otak hero, dan rekaman. Simpanan permainan yang sedang berjalan tidak ikut. Berkas rekaman-hero.json dan model otak juga bisa diimpor di sini; impor cadangan menimpa data sekarang, impor rekaman digabung.</div>
+<div class="row"><button class="btn btn-primary" id="bkExport">Ekspor cadangan</button><button class="btn" id="bkImport">Impor dari berkas</button><button class="btn hide" id="bkApply">Terapkan impor</button></div>
+<input type="file" id="bkFile" class="hide" accept=".json,application/json">
+<div class="muted my6 pre-line" id="bkStat"></div></details>
+<div class="ctr-top"><button class="btn btn-danger" id="btnReset">Ulang</button></div>
+<div class="muted ver-line" id="verLine"></div>
+</div>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="brain.js"></script>
+<script src="ui-core.js"></script>
+<script src="ui-draw.js"></script>
+<script src="ui-sprites.js"></script>
+<script src="ui-actors.js"></script>
+<script src="ui-scene.js"></script>
+<script src="ui-panel.js"></script>
+<script src="ui-settings.js"></script></body></html>
